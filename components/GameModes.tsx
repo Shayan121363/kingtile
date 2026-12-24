@@ -46,14 +46,14 @@ export function GameModes() {
   return (
     <section
       id="game-modes"
-      className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-[#FFFBF4] to-[#F4F0FF]"
+      className="scroll-mt-20 py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFFBF4] to-[#F4F0FF]"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 lg:mb-14">
           <span className="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
             36 Handcrafted Levels
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#131A2E] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#131A2E] tracking-tight">
             Game Modes &amp; Challenges
           </h2>
           <p className="mt-3 text-slate-600 text-base sm:text-lg">
@@ -73,8 +73,8 @@ export function GameModes() {
               whileHover={{ y: -6 }}
               className="bg-white rounded-3xl p-6 sm:p-7 border border-purple-100 shadow-[0_12px_36px_rgba(19,26,46,0.06)] flex flex-col"
             >
-              <div className="flex items-center justify-between mb-5">
-                <div>
+              <div className="flex items-start justify-between gap-3 mb-5">
+                <div className="min-w-0">
                   <span
                     className={`inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase ${card.badgeBg} mb-2`}
                   >
@@ -87,7 +87,7 @@ export function GameModes() {
 
                 {/* Mini Grid Preview */}
                 <div
-                  className="grid gap-1 p-2 rounded-xl bg-slate-100"
+                  className="grid gap-1 p-2 rounded-xl bg-slate-100 shrink-0"
                   style={{
                     gridTemplateColumns: `repeat(${card.size}, minmax(0, 1fr))`,
                   }}
@@ -107,11 +107,11 @@ export function GameModes() {
 
               <ul className="space-y-2.5 text-sm sm:text-base text-slate-600 mb-6 flex-1">
                 {card.bullets.map((b) => (
-                  <li key={b} className="flex items-center gap-2.5">
+                  <li key={b} className="flex items-start gap-2.5">
                     <span
-                      className={`w-2 h-2 rounded-full bg-gradient-to-r ${card.color}`}
+                      className={`w-2 h-2 rounded-full shrink-0 mt-2 bg-gradient-to-r ${card.color}`}
                     />
-                    {b}
+                    <span>{b}</span>
                   </li>
                 ))}
               </ul>

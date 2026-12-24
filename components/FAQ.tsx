@@ -43,13 +43,16 @@ export function FAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#FFFBF4]">
+    <section
+      id="faq"
+      className="scroll-mt-20 py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFBF4]"
+    >
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
             Got Questions?
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#131A2E] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#131A2E] tracking-tight">
             Frequently Asked Questions
           </h2>
         </div>
@@ -60,13 +63,17 @@ export function FAQ() {
             return (
               <div
                 key={item.q}
-                className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden"
+                className={`bg-white rounded-2xl border overflow-hidden transition-all duration-200 ${
+                  isOpen
+                    ? "border-purple-200 shadow-[0_10px_28px_rgba(124,58,237,0.08)]"
+                    : "border-slate-200/80 shadow-sm"
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 transition-colors"
+                  className="w-full px-4 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 transition-colors"
                 >
                   <span className="font-display font-bold text-base sm:text-lg text-[#131A2E]">
                     {item.q}
@@ -87,7 +94,7 @@ export function FAQ() {
                       transition={{ duration: 0.22 }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                      <div className="px-4 sm:px-6 pb-4 sm:pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         {item.a}
                       </div>
                     </motion.div>

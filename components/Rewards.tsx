@@ -54,14 +54,14 @@ export function Rewards() {
   const [claimedDay, setClaimedDay] = useState<number>(1);
 
   return (
-    <section className="py-20 px-4 sm:px-6 bg-gradient-to-b from-[#F3F8FF] to-[#FFFBF4]">
+    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#F3F8FF] to-[#FFFBF4]">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
             <Award className="w-4 h-4" />
             Always Something to Earn
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#131A2E] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#131A2E] tracking-tight">
             Rewards &amp; Progression
           </h2>
           <p className="mt-3 text-slate-600 text-base sm:text-lg">
@@ -69,17 +69,17 @@ export function Rewards() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
           {/* Animated 7-Day Reward Calendar */}
-          <div className="bg-white rounded-[2rem] p-6 sm:p-8 border border-amber-100 shadow-[0_14px_40px_rgba(19,26,46,0.06)] flex flex-col justify-between">
+          <div className="bg-white rounded-[2rem] p-5 sm:p-8 border border-amber-100 shadow-[0_14px_40px_rgba(19,26,46,0.06)] flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
                     <CalendarCheck className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h3 className="font-display font-bold text-xl text-[#131A2E]">
+                  <div className="min-w-0">
+                    <h3 className="font-display font-bold text-lg sm:text-xl text-[#131A2E]">
                       7-Day Login Rewards
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -87,7 +87,7 @@ export function Rewards() {
                     </p>
                   </div>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                <span className="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
                   Day {claimedDay} Active
                 </span>
               </div>
@@ -118,9 +118,9 @@ export function Rewards() {
                       >
                         Day {item.day}
                       </div>
-                      <div className="flex items-center justify-center gap-1 font-display font-bold text-lg">
+                      <div className="flex items-center justify-center gap-1 font-display font-bold text-sm sm:text-lg tabular-nums">
                         <Coins
-                          className={`w-4 h-4 ${
+                          className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${
                             isClaimed ? "text-amber-100" : "text-amber-500"
                           }`}
                         />
@@ -134,7 +134,7 @@ export function Rewards() {
 
             {/* Star Progression Bar */}
             <div className="mt-6 pt-5 border-t border-slate-100">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-600 mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 mb-2">
                 <span className="inline-flex items-center gap-1.5 text-[#131A2E]">
                   <Flame className="w-4 h-4 text-orange-500" />
                   Star Milestone Progress
@@ -154,7 +154,7 @@ export function Rewards() {
               return (
                 <div
                   key={p.title}
-                  className="bg-white rounded-3xl p-6 border border-slate-100 shadow-[0_10px_30px_rgba(19,26,46,0.05)] flex flex-col"
+                  className="bg-white rounded-3xl p-6 border border-slate-100 shadow-[0_10px_30px_rgba(19,26,46,0.05)] hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(19,26,46,0.08)] transition-all duration-200 flex flex-col"
                 >
                   <div
                     className={`w-11 h-11 rounded-2xl ${p.color} flex items-center justify-center mb-4`}

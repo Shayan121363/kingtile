@@ -54,6 +54,8 @@ export function GameDemo() {
   const [theme, setTheme] = useState<ThemeId>("pastel-gummy");
   const [grid, setGrid] = useState<BoardGrid>(() => createDeterministicMediumGrid());
   const statusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const invalidTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const floatingTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
   const [score, setScore] = useState(0);
   const [moves, setMoves] = useState(0);
   const [coins, setCoins] = useState(150);
@@ -97,6 +99,16 @@ export function GameDemo() {
     } catch {
       // Ignore storage errors
     }
+  }, []);
+
+  useEffect(() => {
+    const timers = floatingTimersRef.current;
+    return () => {
+      if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+      if (invalidTimerRef.current) clearTimeout(invalidTimerRef.current);
+      timers.forEach((t) => clearTimeout(t));
+      timers.clear();
+    };
   }, []);
 
   const highestTile = getHighestTile(grid);
@@ -147,9 +159,11 @@ export function GameDemo() {
   const pushFloatingScore = (row: number, col: number, text: string) => {
     const id = `${Date.now()}-${Math.random()}`;
     setFloatingScores((prev) => [...prev, { id, row, col, text }]);
-    setTimeout(() => {
+    const t = setTimeout(() => {
       setFloatingScores((prev) => prev.filter((item) => item.id !== id));
+      floatingTimersRef.current.delete(t);
     }, 700);
+    floatingTimersRef.current.add(t);
   };
 
   const flashStatus = (msg: string) => {
@@ -183,7 +197,11 @@ export function GameDemo() {
 
     if (!result.moved) {
       setInvalidCell({ row: fromRow, col: fromCol });
-      setTimeout(() => setInvalidCell(null), 350);
+      if (invalidTimerRef.current) clearTimeout(invalidTimerRef.current);
+      invalidTimerRef.current = setTimeout(() => {
+        setInvalidCell(null);
+        invalidTimerRef.current = null;
+      }, 350);
       flashStatus("Drag onto an empty cell or matching tile!");
       return;
     }
@@ -356,16 +374,16 @@ export function GameDemo() {
   return (
     <section
       id="play-demo"
-      className="scroll-mt-20 relative py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-[#EFFAF4] via-[#F7FCFA] to-[#FFFBF4] border-y border-emerald-100/80"
+      className="scroll-mt-20 relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#EFFAF4] via-[#F7FCFA] to-[#FFFBF4] border-y border-emerald-100/80"
     >
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold tracking-wide uppercase mb-4">
             <Sparkles className="w-4 h-4" />
             Interactive Playable Demo
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#131A2E] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#131A2E] tracking-tight">
             Play Kingtile Right Here
           </h2>
           <p className="mt-3 text-slate-600 text-base sm:text-lg">
@@ -377,7 +395,7 @@ export function GameDemo() {
         {/* Game Console Card */}
         <div className="relative bg-white/90 backdrop-blur-md rounded-[2rem] p-4 sm:p-8 shadow-[0_24px_70px_rgba(19,26,46,0.10)] border border-emerald-100">
           {/* Top Controls Row: Difficulty + Theme + How to Play */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-100">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3.5 sm:gap-4 pb-5 mb-5 border-b border-slate-100">
             {/* Difficulty Selector */}
             <div className="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl w-full md:w-auto justify-center">
               {(["easy", "medium", "hard"] as Difficulty[]).map((d) => {
@@ -388,7 +406,7 @@ export function GameDemo() {
                     key={d}
                     type="button"
                     onClick={() => startNewGame(d)}
-                    className={`px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    className={`flex-1 md:flex-none text-center px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
                       active
                         ? "bg-white text-[#131A2E] shadow-sm"
                         : "text-slate-500 hover:text-[#131A2E]"
@@ -401,14 +419,14 @@ export function GameDemo() {
             </div>
 
             {/* Theme Quick-Switch & How-To */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <div className="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl">
-                <Palette className="w-4 h-4 text-purple-600" />
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 w-full md:w-auto">
+              <div className="flex items-center gap-1.5 bg-slate-100 px-3 py-2 rounded-xl min-w-0">
+                <Palette className="w-4 h-4 text-purple-600 shrink-0" />
                 <select
                   aria-label="Select demo board theme"
                   value={theme}
                   onChange={(e) => handleThemeChange(e.target.value as ThemeId)}
-                  className="bg-transparent text-xs sm:text-sm font-semibold text-[#131A2E] focus:outline-none cursor-pointer"
+                  className="bg-transparent text-xs sm:text-sm font-semibold text-[#131A2E] focus:outline-none cursor-pointer min-w-0 max-w-full"
                 >
                   {THEMES.map((t) => (
                     <option key={t.id} value={t.id}>
@@ -601,7 +619,7 @@ export function GameDemo() {
                       style={{ width: `${(blastCharge / BLAST_MAX) * 100}%` }}
                     />
                   )}
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <span className="relative z-10 inline-flex items-center gap-1.5 tabular-nums">
                     <Flame className="w-4 h-4" />
                     {blastCharge >= BLAST_MAX
                       ? "TAP TO FIRE BLAST!"
@@ -611,7 +629,7 @@ export function GameDemo() {
               </div>
 
               {/* Feedback Toast */}
-              <div className="h-7 mt-2 flex items-center justify-center">
+              <div className="min-h-8 mt-2.5 flex items-center justify-center text-center">
                 <AnimatePresence mode="wait">
                   {statusMessage && (
                     <motion.span
@@ -629,14 +647,14 @@ export function GameDemo() {
             </div>
 
             {/* Right: Stats + Boosters */}
-            <div className="flex flex-col gap-4 min-w-0">
+            <div className="flex flex-col gap-4 min-w-0 w-full max-w-[440px] lg:max-w-none mx-auto">
               {/* Score / Best / Coins Grid */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Score
                   </div>
-                  <div className="text-2xl font-display font-bold text-[#131A2E]">
+                  <div className="text-2xl font-display font-bold text-[#131A2E] tabular-nums">
                     {score}
                   </div>
                 </div>
@@ -644,7 +662,7 @@ export function GameDemo() {
                   <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1">
                     <Trophy className="w-3.5 h-3.5" /> Best ({config.label})
                   </div>
-                  <div className="text-2xl font-display font-bold text-amber-900">
+                  <div className="text-2xl font-display font-bold text-amber-900 tabular-nums">
                     {Math.max(score, bestScores[difficulty])}
                   </div>
                 </div>
@@ -652,7 +670,7 @@ export function GameDemo() {
                   <div className="text-[11px] font-bold uppercase tracking-wider text-purple-700">
                     Highest Tile
                   </div>
-                  <div className="flex items-baseline flex-wrap gap-x-1.5">
+                  <div className="flex items-baseline flex-wrap gap-x-1.5 tabular-nums">
                     <span className="text-2xl font-display font-bold text-purple-900">
                       {highestTile}
                     </span>
@@ -666,7 +684,7 @@ export function GameDemo() {
                     Demo Coins
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-display font-bold text-emerald-900">
+                    <span className="text-2xl font-display font-bold text-emerald-900 tabular-nums">
                       {coins}
                     </span>
                     {coins < 60 && (
@@ -688,12 +706,12 @@ export function GameDemo() {
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     Boosters
                   </span>
-                  <span className="text-xs text-slate-500 font-medium">
+                  <span className="text-xs text-slate-500 font-medium tabular-nums">
                     Moves: <strong>{moves}</strong>
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-4 pt-1">
                   <button
                     type="button"
                     onClick={handleUndo}

@@ -49,13 +49,13 @@ const BOOSTERS = [
 
 export function Boosters() {
   return (
-    <section className="py-20 px-4 sm:px-6 bg-gradient-to-b from-[#F4F0FF] to-[#FFFBF4]">
+    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#F4F0FF] to-[#FFFBF4]">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 lg:mb-14">
           <span className="inline-block px-4 py-1.5 rounded-full bg-rose-100 text-rose-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
             Tactical Power-Ups
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#131A2E] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#131A2E] tracking-tight">
             Powerful Boosters
           </h2>
           <p className="mt-3 text-slate-600 text-base sm:text-lg">
@@ -63,7 +63,7 @@ export function Boosters() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 xl:gap-5">
           {BOOSTERS.map((b, idx) => {
             const Icon = b.icon;
             return (
@@ -74,7 +74,7 @@ export function Boosters() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="bg-white rounded-3xl p-6 border border-slate-100 shadow-[0_12px_32px_rgba(19,26,46,0.06)] flex flex-col items-center text-center"
+                className="bg-white rounded-3xl p-5 xl:p-6 border border-slate-100 shadow-[0_12px_32px_rgba(19,26,46,0.06)] flex flex-col items-center text-center last:sm:col-span-2 last:sm:max-w-md last:sm:mx-auto last:sm:w-full last:lg:col-span-1 last:lg:max-w-none"
               >
                 <motion.div
                   whileHover={{ rotate: [0, -8, 8, 0], scale: 1.08 }}

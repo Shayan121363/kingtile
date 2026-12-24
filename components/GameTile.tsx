@@ -73,7 +73,8 @@ export function GameTile({
           : { type: "spring", stiffness: 460, damping: 28 }
       }
       className={[
-        "relative w-full h-full rounded-xl sm:rounded-2xl flex items-center justify-center select-none font-display font-bold tracking-tight transition-shadow",
+        "relative w-full h-full flex items-center justify-center select-none font-display font-bold tracking-tight transition-shadow",
+        size === 5 ? "rounded-lg sm:rounded-xl" : "rounded-xl sm:rounded-2xl",
         style.bg,
         style.text,
         style.shadow,
@@ -90,7 +91,11 @@ export function GameTile({
     >
       {/* Authentic Kingtile glossy top-left highlight pill */}
       <span
-        className={`pointer-events-none absolute top-1.5 left-2 w-4 sm:w-5 h-1.5 rounded-full ${style.highlight}`}
+        className={`pointer-events-none absolute rounded-full ${
+          size === 5
+            ? "top-1 left-1.5 w-3 sm:w-4 h-1 sm:h-1.5"
+            : "top-1.5 left-2 w-4 sm:w-5 h-1.5"
+        } ${style.highlight}`}
       />
       <span className={`relative z-10 drop-shadow-sm ${fontSizeClass}`}>
         {value}

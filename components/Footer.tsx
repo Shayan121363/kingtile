@@ -3,7 +3,7 @@ import { GOOGLE_PLAY_URL, PRIVACY_POLICY_URL } from "@/lib/game-utils";
 
 export function Footer() {
   return (
-    <footer className="bg-[#131A2E] text-slate-300 py-14 px-4 sm:px-6">
+    <footer className="bg-[#131A2E] text-slate-300 py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
         {/* Brand */}
         <div className="max-w-sm">
@@ -26,7 +26,7 @@ export function Footer() {
         </div>
 
         {/* Navigation Links */}
-        <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold">
+        <div className="flex flex-wrap gap-x-5 sm:gap-x-7 gap-y-2.5 text-sm font-semibold">
           <a href="#home" className="hover:text-white transition-colors">
             Home
           </a>
@@ -64,7 +64,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
         <span>&copy; 2026 Kingtile – Merge Number Puzzle. All rights reserved.</span>
         <span>Slide · Merge · Be King</span>
       </div>

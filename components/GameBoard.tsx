@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BoardGrid, HintPair, isAdjacent } from "@/lib/game-engine";
 import { THEMES, ThemeId } from "@/lib/game-utils";
@@ -36,7 +36,6 @@ export function GameBoard({
 }: GameBoardProps) {
   const size = grid.length;
   const themeDef = THEMES.find((t) => t.id === theme) ?? THEMES[0];
-  const boardRef = useRef<HTMLDivElement>(null);
 
   const [selected, setSelected] = useState<{ row: number; col: number } | null>(null);
   const [dragState, setDragState] = useState<{
@@ -48,6 +47,11 @@ export function GameBoard({
     dy: number;
     pointerId: number;
   } | null>(null);
+
+  useEffect(() => {
+    setSelected(null);
+    setDragState(null);
+  }, [grid, hammerMode]);
 
   const handlePointerDown = (
     e: React.PointerEvent,
@@ -159,7 +163,6 @@ export function GameBoard({
 
   return (
     <div
-      ref={boardRef}
       className={`relative w-full max-w-[390px] aspect-square mx-auto rounded-3xl p-3 sm:p-4 border-2 shadow-[0_14px_40px_rgba(19,26,46,0.08)] touch-none select-none transition-colors ${themeDef.boardBg}`}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -192,7 +195,8 @@ export function GameBoard({
                 key={`${r}-${c}`}
                 onPointerDown={(e) => handlePointerDown(e, r, c)}
                 className={[
-                  "relative rounded-xl sm:rounded-2xl transition-colors",
+                  "relative transition-colors",
+                  size === 5 ? "rounded-lg sm:rounded-xl" : "rounded-xl sm:rounded-2xl",
                   themeDef.cellBg,
                   isAdjacentTarget && !cell
                     ? "ring-2 ring-emerald-400/70 bg-emerald-100/50 cursor-pointer"

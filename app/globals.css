@@ -3,6 +3,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -10,7 +12,7 @@
     background-color: #FFFBF4;
     color: #131A2E;
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {

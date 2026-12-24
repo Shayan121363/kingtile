@@ -32,16 +32,16 @@ const STEPS = [
     icon: Sparkles,
     accent: "from-emerald-400 to-green-500",
     preview: (
-      <div className="flex items-center justify-center gap-2">
-        <div className="w-11 h-11 rounded-xl bg-[#46C775] shadow-[0_4px_0_#279851] text-white font-display font-bold text-lg flex items-center justify-center">
+      <div className="flex items-center justify-center gap-1.5 lg:gap-2">
+        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-xl bg-[#46C775] shadow-[0_4px_0_#279851] text-white font-display font-bold text-base lg:text-lg flex items-center justify-center shrink-0">
           8
         </div>
         <span className="font-display font-bold text-slate-400">+</span>
-        <div className="w-11 h-11 rounded-xl bg-[#46C775] shadow-[0_4px_0_#279851] text-white font-display font-bold text-lg flex items-center justify-center">
+        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-xl bg-[#46C775] shadow-[0_4px_0_#279851] text-white font-display font-bold text-base lg:text-lg flex items-center justify-center shrink-0">
           8
         </div>
         <span className="font-display font-bold text-slate-400">=</span>
-        <div className="w-12 h-12 rounded-xl bg-[#F5BD38] shadow-[0_4px_0_#C78D14] text-white font-display font-bold text-xl flex items-center justify-center">
+        <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-[#F5BD38] shadow-[0_4px_0_#C78D14] text-white font-display font-bold text-lg lg:text-xl flex items-center justify-center shrink-0">
           16
         </div>
       </div>
@@ -73,13 +73,16 @@ const STEPS = [
 
 export function HowToPlay() {
   return (
-    <section id="features" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#FFFBF4]">
+    <section
+      id="features"
+      className="scroll-mt-20 py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFBF4]"
+    >
       <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 lg:mb-14">
           <span className="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">
             Simple To Learn, Deep To Master
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#131A2E] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#131A2E] tracking-tight">
             How to Play Kingtile
           </h2>
           <p className="mt-3 text-slate-600 text-base sm:text-lg">
@@ -87,7 +90,7 @@ export function HowToPlay() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid md:grid-cols-3 gap-5 lg:gap-8">
           {STEPS.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -98,7 +101,7 @@ export function HowToPlay() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: idx * 0.1 }}
                 whileHover={{ y: -6 }}
-                className="relative bg-white rounded-3xl p-7 border border-amber-100/90 shadow-[0_12px_36px_rgba(19,26,46,0.06)] flex flex-col items-center text-center"
+                className="relative bg-white rounded-3xl p-6 lg:p-7 border border-amber-100/90 shadow-[0_12px_36px_rgba(19,26,46,0.06)] flex flex-col items-center text-center"
               >
                 <div
                   className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-md mb-5`}
